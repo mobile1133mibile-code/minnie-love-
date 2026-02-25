@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ถึงเธอ 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Prompt',sans-serif;
+    background:linear-gradient(135deg,#ffe6f2,#fff5fa);
+    text-align:center;
+    overflow:hidden;
+}
+
+h1{
+    margin-top:60px;
+    font-size:32px;
+    color:#ff2e86;
+}
+
+.heart{
+    font-size:120px;
+    margin:20px 0;
+    transition:0.6s;
+}
+
+.shake{
+    animation:shake 0.4s;
+}
+
+@keyframes shake{
+    0%{transform:translateX(0);}
+    25%{transform:translateX(-15px);}
+    50%{transform:translateX(15px);}
+    75%{transform:translateX(-15px);}
+    100%{transform:translateX(0);}
+}
+
+p{
+    font-size:18px;
+    padding:0 25px;
+    color:#444;
+    line-height:1.6;
+}
+
+button{
+    padding:14px 28px;
+    font-size:17px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:12px;
+    transition:0.3s;
+}
+
+.loveBtn{
+    background:#ff4da6;
+    color:white;
+    box-shadow:0 8px 20px rgba(255,0,128,0.3);
+}
+
+.loveBtn:hover{
+    transform:scale(1.05);
+}
+
+.noBtn{
+    background:#999;
+    color:white;
+    position:absolute;
+}
+
+.flower{
+    position:absolute;
+    font-size:22px;
+    animation:float 5s linear forwards;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh) rotate(0);opacity:1;}
+    100%{transform:translateY(-10vh) rotate(360deg);opacity:0;}
+}
+
+.finalMessage{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:36px;
+    color:#ff2e86;
+    display:none;
+    animation:fadeIn 2s forwards;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translate(-50%,-60%);}
+    to{opacity:1;transform:translate(-50%,-50%);}
+}
+</style>
+</head>
+<body>
+
+<h1>เราขอโทษนะ 💔</h1>
+
+<div class="heart" id="heart">💔</div>
+
+<p>
+ขอโทษที่ทำให้เธอรู้สึกไม่ดี<br>
+เราไม่ได้เปลี่ยนไปเลยนะ ความรู้สึกที่มีให้เธอเหมือนเดิมเสมอ 🤍<br>
+เธอยังเป็นคนที่สำคัญที่สุดสำหรับเรา<br><br>
+ให้โอกาสเราได้แก้ตัวอีกครั้งได้ไหม
+</p>
+
+<button class="loveBtn" onclick="startLove()">ให้อภัยแล้ว 💗</button>
+<button class="noBtn" id="noBtn">ยังงอนอยู่ 😤</button>
+
+<div class="finalMessage" id="finalText">
+    ขอบคุณที่ยังรักกันนะ 💖<br>
+    คนสำคัญของเรา
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="minnie-song.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="crackSound">
+    <source src="https://assets.mixkit.co/sfx/preview/mixkit-glass-break-2577.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const heart = document.getElementById("heart");
+const music = document.getElementById("bgMusic");
+const crack = document.getElementById("crackSound");
+const finalText = document.getElementById("finalText");
+
+let started = false;
+
+noBtn.addEventListener("mouseover", () => {
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+
+    const x = Math.random() * (window.innerWidth - btnWidth);
+    const y = Math.random() * (window.innerHeight - btnHeight);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+function startLove(){
+    if(started) return;
+    started = true;
+
+    crack.play();
+    music.play();
+
+    heart.classList.add("shake");
+
+    setTimeout(()=>{ heart.innerHTML="❤️"; },600);
+    setTimeout(()=>{ heart.innerHTML="❤️‍🩹"; },1400);
+
+    for(let i=0;i<50;i++){
+        let flower=document.createElement("div");
+        flower.className="flower";
+        flower.innerHTML="🌸";
+        flower.style.left=Math.random()*100+"vw";
+        flower.style.animationDuration=(3+Math.random()*3)+"s";
+        document.body.appendChild(flower);
+
+        setTimeout(()=>flower.remove(),6000);
+    }
+
+    setTimeout(()=>{
+        finalText.style.display="block";
+    },2000);
+}
+</script>
+
+</body>
+  </html>
